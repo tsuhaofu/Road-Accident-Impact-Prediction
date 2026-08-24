@@ -5,6 +5,29 @@ This project focuses on enhancing urban transportation management by predicting 
 ## Dataset
 The primary dataset used is the [US Accidents dataset](https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents) from Kaggle, covering traffic accidents across 49 US states from February 2016 to March 2023. This dataset includes approximately 7.7 million records with 46 distinct features related to accident severity, weather conditions, geographical locations, and more.
 
+The raw 7.7M-record file is not redistributed here. The processed splits the
+notebooks actually consume are committed under `data/` — `Data_processed.csv` and
+`US_Accidents_March23_sampled_500k.csv` via Git LFS, the train/test splits directly —
+so the modelling notebooks run without downloading anything from Kaggle.
+
+## Notebooks
+| Stage | Notebook |
+|---|---|
+| Exploration | `eda.ipynb` |
+| Linear models | `linear models/Logistic Regression.ipynb`, `linear models/SGD Classifier hinge.ipynb`, `linear models/SGD Classifier log_loss.ipynb` |
+| K-nearest neighbours | `linear models/KNN 5.ipynb`, `KNN 10.ipynb`, `KNN 15.ipynb`, `KNN 20.ipynb` |
+| Trees and bagging | `ensemble/RF_and_DT.ipynb` |
+| Boosting and the final voting ensemble | `ensemble/Ensemble.ipynb` |
+| Neural network | `neural network/NN.ipynb` |
+
+Requirements: `pandas`, `numpy`, `scipy`, `scikit-learn`, `matplotlib`, `seaborn`,
+`xgboost`, `lightgbm`, `catboost`, `imbalanced-learn`, `imbens`, `torch`, `tqdm`.
+
+Several of these were run in Colab, so their execution counts are out of order or
+absent — `ensemble/Ensemble.ipynb` stores its outputs with no execution counts at all.
+The stored outputs are the genuine ones from those runs; the notebooks have not been
+re-run to tidy the numbering.
+
 ## Methods and Models
 We explored various machine learning models to address the challenges posed by large and complex data, noise, and real-time changes in conditions. The models include:
 - Linear Models (Logistic Regression, SGD)
