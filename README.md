@@ -39,7 +39,7 @@ We explored various machine learning models to address the challenges posed by l
 - A final Voting ensemble combining the best models
 
 ## Results
-Our best model, a Voting ensemble combining predictions from Random Forest, XGBoost, LightGBM, SPE, and Balanced Bagging, achieved an accuracy of 90% and a macro-average F1-score of 0.70.
+Our best model, a soft-voting ensemble combining Bagging (decision-tree base), LightGBM, XGBoost, Self-Paced Ensemble and Balanced Bagging, achieved an accuracy of 90% and a macro-average F1-score of 0.70. Random Forest was evaluated on its own and not selected for the ensemble.
 
 ![Confusion matrix for the voting ensemble](figures/voting-ensemble-confusion-matrix.png)
 *Confusion matrix for the final soft-voting ensemble across the four severity classes.
