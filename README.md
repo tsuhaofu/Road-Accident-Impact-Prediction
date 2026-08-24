@@ -26,7 +26,7 @@ cp data/US_Accidents_March23_sampled_500k.csv .   # for eda.ipynb, which reads f
 ## Notebooks
 | Stage | Notebook |
 |---|---|
-| Exploration | `eda.ipynb` |
+| Exploration — **start here** | `eda.ipynb` |
 | Linear models | `linear models/Logistic Regression.ipynb`, `linear models/SGD Classifier hinge.ipynb`, `linear models/SGD Classifier log_loss.ipynb` |
 | K-nearest neighbours | `linear models/KNN 5.ipynb`, `KNN 10.ipynb`, `KNN 15.ipynb`, `KNN 20.ipynb` |
 | Trees and bagging | `ensemble/RF_and_DT.ipynb` |
