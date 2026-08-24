@@ -48,7 +48,7 @@ We explored various machine learning models to address the challenges posed by l
 - Decision Trees
 - Ensemble Methods (Random Forest, XGBoost, LightGBM, CatBoost)
 - Imbalanced Learning Techniques (Self-Paced Ensemble, Balanced Bagging)
-- Deep Neural Networks with regularization techniques like Batch Normalization and Dropout
+- Deep Neural Networks with Batch Normalization (`nn.BatchNorm1d`)
 - A final Voting ensemble combining the best models
 
 ## Results
