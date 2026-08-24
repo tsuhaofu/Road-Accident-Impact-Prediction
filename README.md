@@ -53,12 +53,20 @@ We explored various machine learning models to address the challenges posed by l
 - A final Voting ensemble combining the best models
 
 ## Results
-Our best model, a soft-voting ensemble combining Bagging (decision-tree base), LightGBM, XGBoost, Self-Paced Ensemble and Balanced Bagging, achieved an accuracy of 90% and a macro-average F1-score of 0.70. Random Forest was evaluated on its own and not selected for the ensemble.
+The target is `Severity`, the dataset's own 1–4 rating of how much an accident disrupted
+traffic — which is what connects this to the title.
+
+Our best model, a soft-voting ensemble combining Bagging (decision-tree base), LightGBM,
+XGBoost, Self-Paced Ensemble and Balanced Bagging, achieved an accuracy of 90% and a
+macro-average F1-score of 0.70 on a held-out test set of 101,761 rows. Random Forest was
+evaluated on its own and not selected for the ensemble.
+
+The test set is heavily imbalanced — 78.5% class 1, 19.1% class 2, 1.4% class 3, 1.1%
+class 0 — so the macro-average F1 is the figure worth reading. Per class, F1 runs from
+0.94 on the majority class down to 0.36 on class 3.
 
 ![Confusion matrix for the voting ensemble](figures/voting-ensemble-confusion-matrix.png)
-*Confusion matrix for the final soft-voting ensemble across the four severity classes.
-Class 1 accounts for roughly three quarters of the test set, which is what makes the
-macro-average F1 the number worth reading rather than accuracy.*
+*Confusion matrix for the final soft-voting ensemble across the four severity classes.*
 
 ![Decision tree feature importances](figures/decision-tree-feature-importance.png)
 *Feature importances from the tuned decision tree in `ensemble/RF_and_DT.ipynb`.
