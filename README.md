@@ -5,10 +5,23 @@ This project focuses on enhancing urban transportation management by predicting 
 ## Dataset
 The primary dataset used is the [US Accidents dataset](https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents) from Kaggle, covering traffic accidents across 49 US states from February 2016 to March 2023. This dataset includes approximately 7.7 million records with 46 distinct features related to accident severity, weather conditions, geographical locations, and more.
 
-The raw 7.7M-record file is not redistributed here. The processed splits the
-notebooks actually consume are committed under `data/` — `Data_processed.csv` and
-`US_Accidents_March23_sampled_500k.csv` via Git LFS, the train/test splits directly —
-so the modelling notebooks run without downloading anything from Kaggle.
+The raw 7.7M-record file is not redistributed here. The processed splits the notebooks
+consume are committed under `data/` — `Data_processed.csv` and
+`US_Accidents_March23_sampled_500k.csv` via Git LFS, the train/test splits directly.
+
+**The notebooks will not find them as checked out.** They were developed in Colab with
+the CSVs uploaded into the session each time, so every data path is a bare filename that
+resolves to the notebook's own directory rather than to `data/`. `neural network/NN.ipynb`
+says so in its first code cell: *"Currently we need to manually import the csv files
+every session."* Copy the data next to whichever notebook you want to run:
+
+```bash
+cp data/*.csv "linear models/"                    # or ensemble/ , or "neural network/"
+cp data/US_Accidents_March23_sampled_500k.csv .   # for eda.ipynb, which reads from the root
+```
+
+`eda.ipynb` also writes the splits it generates to the repository root rather than to
+`data/`, so running the pipeline end to end does not populate `data/` either.
 
 ## Notebooks
 | Stage | Notebook |
