@@ -41,6 +41,20 @@ We explored various machine learning models to address the challenges posed by l
 ## Results
 Our best model, a Voting ensemble combining predictions from Random Forest, XGBoost, LightGBM, SPE, and Balanced Bagging, achieved an accuracy of 90% and a macro-average F1-score of 0.70.
 
+![Confusion matrix for the voting ensemble](figures/voting-ensemble-confusion-matrix.png)
+*Confusion matrix for the final soft-voting ensemble across the four severity classes.
+Class 1 accounts for roughly three quarters of the test set, which is what makes the
+macro-average F1 the number worth reading rather than accuracy.*
+
+![Decision tree feature importances](figures/decision-tree-feature-importance.png)
+*Feature importances from the tuned decision tree in `ensemble/RF_and_DT.ipynb`.
+Street and Source dominate; the weather variables contribute almost nothing.*
+
+![Correlation heatmap](figures/correlation-heatmap.png)
+*Correlations among the numerical features. Severity's strongest single correlate is
+the street frequency encoding at 0.28; the city, county and zipcode encodings are
+correlated with each other at 0.58–0.65.*
+
 ## Conclusion and Future Work
 The project successfully demonstrated the use of machine learning to predict traffic disruptions caused by road accidents. Future work could involve integrating geospatial or time-series data, refining models to better handle class imbalance, and developing a real-time accident risk prediction framework.
 
