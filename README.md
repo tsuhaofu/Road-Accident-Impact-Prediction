@@ -36,9 +36,10 @@ cp data/US_Accidents_March23_sampled_500k.csv .   # for eda.ipynb, which reads f
 Requirements: `pandas`, `numpy`, `scipy`, `scikit-learn`, `matplotlib`, `seaborn`,
 `xgboost`, `lightgbm`, `catboost`, `imbalanced-learn`, `imbens`, `torch`, `tqdm`.
 
-Several of these were run in Colab, so their execution counts are out of order or
-absent — `ensemble/Ensemble.ipynb` stores its outputs with no execution counts at all.
-The stored outputs are the genuine ones from those runs; the notebooks have not been
+All eleven were run in Colab. Three store outputs with no execution counts at all
+(`ensemble/Ensemble.ipynb`, `linear models/KNN 10.ipynb`, `linear models/KNN 15.ipynb`),
+four have counts out of order, and three are clean. No notebook contains an error
+output. The stored outputs are the genuine ones from those runs; nothing has been
 re-run to tidy the numbering.
 
 ## Methods and Models
